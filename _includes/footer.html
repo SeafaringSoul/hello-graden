@@ -1,1 +1,57 @@
 This is the footer. Include anything you'd like here, like a link to an <a class="internal-link" href="{{ site.baseurl }}/about">About</a> page.
+
+<script>
+  (function() {
+    var navBar = document.querySelector('.nav-bar');
+    var navLinks = document.querySelector('.nav-links');
+    // 横向胶囊拖拽滚动
+    var pillRow = document.querySelector('.pill-row');
+    // 主题切换移除
+    if (!navLinks) return;
+    var items = navLinks.querySelectorAll('.nav-item');
+    var underline = navLinks.querySelector('.active-underline');
+
+    function setUnderlineFor(el) {
+      if (!el || !underline) return;
+      var rect = el.getBoundingClientRect();
+      var hostRect = navLinks.getBoundingClientRect();
+      underline.style.width = rect.width + 'px';
+      underline.style.left = (rect.left - hostRect.left) + 'px';
+    }
+
+    var active = navLinks.querySelector('.nav-item.active') || items[0];
+    setUnderlineFor(active);
+
+    items.forEach(function(item) {
+      item.addEventListener('mouseenter', function() { setUnderlineFor(item); });
+      item.addEventListener('focus', function() { setUnderlineFor(item); });
+    });
+    navLinks.addEventListener('mouseleave', function() { setUnderlineFor(active); });
+
+    window.addEventListener('resize', function() { setUnderlineFor(active); });
+
+    window.addEventListener('scroll', function() {
+      if (!navBar) return;
+      if (window.scrollY > 4) {
+        navBar.classList.add('elevated');
+      } else {
+        navBar.classList.remove('elevated');
+      }
+    }, { passive: true });
+
+    if(pillRow){
+      var isDown=false, startX=0, scrollLeft=0;
+      pillRow.addEventListener('mousedown', function(e){ isDown=true; pillRow.classList.add('dragging'); startX=e.pageX - pillRow.offsetLeft; scrollLeft=pillRow.scrollLeft; });
+      window.addEventListener('mouseup', function(){ isDown=false; pillRow.classList.remove('dragging'); });
+      pillRow.addEventListener('mouseleave', function(){ isDown=false; pillRow.classList.remove('dragging'); });
+      pillRow.addEventListener('mousemove', function(e){ if(!isDown) return; e.preventDefault(); var x=e.pageX - pillRow.offsetLeft; var walk=(x - startX)*1.1; pillRow.scrollLeft = scrollLeft - walk; });
+      pillRow.addEventListener('wheel', function(e){ if(Math.abs(e.deltaX) < Math.abs(e.deltaY)) return; }, { passive: true });
+      // 触摸支持
+      var tStartX=0, tScrollLeft=0;
+      pillRow.addEventListener('touchstart', function(e){ var t=e.touches[0]; tStartX=t.clientX; tScrollLeft=pillRow.scrollLeft; }, {passive:true});
+      pillRow.addEventListener('touchmove', function(e){ var t=e.touches[0]; var dx=(t.clientX - tStartX); pillRow.scrollLeft = tScrollLeft - dx; }, {passive:true});
+    }
+
+    // 不再处理主题逻辑
+  })();
+</script>

@@ -2,23 +2,23 @@
 layout: default
 ---
 
-<article>
-  <div>
-    <h1>{{ page.title }}</h1>
-    <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% if page.type != 'pages' %}
-      Last updated on {{ page.last_modified_at | date: "%B %-d, %Y" }}
+<article class="note-article">
+  <header class="note-header">
+    <h1 class="note-title">{{ page.title }}</h1>
+    <div class="note-meta">
+      {% if page.type != 'pages' %}
+      <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">最后更新：{{ page.last_modified_at | date: "%Y-%m-%d" }}</time>
       {% endif %}
-    </time>
-  </div>
+    </div>
+  </header>
 
   <div id="notes-entry-container">
     <content>
       {{ content }}
-      <p>This line appears after every note.</p>
     </content>
 
     <side style="font-size: 0.9em">
-      <h3 style="margin-bottom: 1em">Notes mentioning this note</h3>
+      <h3 style="margin-bottom: 1em">引用了本笔记的条目</h3>
       {% if page.backlinks.size > 0 %}
       <div style="display: grid; grid-gap: 1em; grid-template-columns: repeat(1fr);">
       {% for backlink in page.backlinks %}
@@ -31,9 +31,7 @@ layout: default
       {% else %}
 
       <div style="font-size: 0.9em">
-        <p>
-          There are no notes linking to this note.
-        </p>
+        <p>暂无其他笔记引用此条目。</p>
       </div>
       {% endif %}
     </side>
@@ -42,6 +40,6 @@ layout: default
 
 <hr>
 
-<p>Here are all the notes in this garden, along with their links, visualized as a graph.</p>
+<p>这是花园中所有笔记及其链接的可视化图谱。</p>
 
 {% include notes_graph.html %}

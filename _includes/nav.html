@@ -1,3 +1,16 @@
-<div>
-    <a class="internal-link" href="{{ site.baseurl }}/"><b>{{ site.title }}</b></a>
+<div class="nav-bar">
+  <div class="nav-inner">
+    <a class="brand" href="{{ site.baseurl }}/">
+      <span class="brand-mark">🌿</span>
+      <span class="brand-text">{{ site.title | default: 'Garden' }}</span>
+    </a>
+    <div class="nav-links">
+      <a href="{{ site.baseurl }}/" class="nav-item{% if page.url == '/' %} active{% endif %}">首页</a>
+      <a href="{{ site.baseurl }}/notes/" class="nav-item{% if page.url contains '/notes' %} active{% endif %}">所有笔记</a>
+      <a href="{{ site.baseurl }}/categories/" class="nav-item{% if page.url contains '/categories' %} active{% endif %}">分类</a>
+      <a href="{{ site.baseurl }}/search/" class="nav-item{% if page.url contains '/search' %} active{% endif %}">搜索</a>
+      <a href="{{ site.baseurl }}/about" class="nav-item{% if page.url contains '/about' %} active{% endif %}">关于我</a>
+      <span class="active-underline" aria-hidden="true"></span>
+    </div>
+  </div>
 </div>
