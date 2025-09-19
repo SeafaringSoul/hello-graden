@@ -1,4 +1,8 @@
-This is the footer. Include anything you'd like here, like a link to an <a class="internal-link" href="{{ site.baseurl }}/about">About</a> page.
+<div class="simple-footer">
+  <span>© {{ 'now' | date: '%Y' }} {{ site.title }}</span>
+  <span class="dot">·</span>
+  <a href="#top" class="to-top">回到顶部</a>
+</div>
 
 <script>
   (function() {
@@ -7,6 +11,7 @@ This is the footer. Include anything you'd like here, like a link to an <a class
     // 横向胶囊拖拽滚动
     var pillRow = document.querySelector('.pill-row');
     // 主题切换移除
+
     if (!navLinks) return;
     var items = navLinks.querySelectorAll('.nav-item');
     var underline = navLinks.querySelector('.active-underline');
@@ -30,14 +35,27 @@ This is the footer. Include anything you'd like here, like a link to an <a class
 
     window.addEventListener('resize', function() { setUnderlineFor(active); });
 
-    window.addEventListener('scroll', function() {
+    // 滚动阴影（RAF 节流，避免瞬时闪烁）
+    var ticking = false;
+    var lastElevated = null;
+    function updateElevation(){
       if (!navBar) return;
-      if (window.scrollY > 4) {
-        navBar.classList.add('elevated');
-      } else {
-        navBar.classList.remove('elevated');
+      var elevated = (window.scrollY || window.pageYOffset || 0) > 10;
+      if(elevated !== lastElevated){
+        navBar.classList.toggle('elevated', elevated);
+        lastElevated = elevated;
       }
+    }
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        updateElevation();
+        ticking = false;
+      });
     }, { passive: true });
+    // 初始状态，防止加载瞬间闪烁
+    updateElevation();
 
     if(pillRow){
       var isDown=false, startX=0, scrollLeft=0;
@@ -51,7 +69,5 @@ This is the footer. Include anything you'd like here, like a link to an <a class
       pillRow.addEventListener('touchstart', function(e){ var t=e.touches[0]; tStartX=t.clientX; tScrollLeft=pillRow.scrollLeft; }, {passive:true});
       pillRow.addEventListener('touchmove', function(e){ var t=e.touches[0]; var dx=(t.clientX - tStartX); pillRow.scrollLeft = tScrollLeft - dx; }, {passive:true});
     }
-
-    // 不再处理主题逻辑
   })();
 </script>

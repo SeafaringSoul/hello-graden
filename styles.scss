@@ -15,7 +15,7 @@
 }
 
 .nav-bar.elevated {
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  // box-shadow: 0 10px 25px rgba(0,0,0,0.08);
   background: rgba(255,255,255,0.75);
 }
 
@@ -84,6 +84,9 @@ body { background: #ffffff; color: var(--text-color); }
 .active-underline { background: rgba(17,24,39,0.6); }
 img { filter: none !important; mix-blend-mode: normal; }
 
+/* 全站平滑滚动（支持浏览器原生 smooth） */
+html { scroll-behavior: smooth; }
+
 /* Categories page enhancements */
 .categories-hero {
   text-align: center;
@@ -110,26 +113,46 @@ img { filter: none !important; mix-blend-mode: normal; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-color) 100%);
-  color: #fff;
-  padding: 0.4rem 0.9rem;
-  border-radius: 20px;
+  /* 彩色柔和渐变（苹果风） */
+  --h: 220; /* 默认色相，按 nth-child 覆盖 */
+  background: linear-gradient(135deg, hsl(var(--h) 85% 97%) 0%, #ffffff 100%);
+  color: #111827;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
   text-decoration: none;
   font-size: 0.9rem;
-  transition: var(--transition);
+  border: 1px solid hsla(var(--h), 70%, 40%, 0.18);
+  box-shadow: 0 1px 2px rgba(17,24,39,0.06), 0 0 0 4px hsl(var(--h) 90% 98% / 0.6) inset;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .category-chip:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.10);
+  background: linear-gradient(135deg, hsl(var(--h) 90% 96%) 0%, #ffffff 100%);
+  border-color: hsla(var(--h), 75%, 40%, 0.28);
 }
 
 .category-chip .count {
-  background: rgba(255, 255, 255, 0.25);
-  padding: 0.1rem 0.5rem;
+  background: hsl(var(--h) 60% 40% / 0.08);
+  padding: 0.08rem 0.5rem;
   border-radius: 999px;
   font-weight: 600;
+  color: #111827;
+  font-size: 0.82rem;
 }
+
+.category-chip .name { letter-spacing: 0.01em; }
+
+.category-cloud { gap: 0.75rem 0.6rem; }
+
+/* 彩色循环：为不同胶囊分配不同色相 */
+.category-cloud .category-chip:nth-child(6n+1) { --h: 250; } /* 紫 */
+.category-cloud .category-chip:nth-child(6n+2) { --h: 200; } /* 蓝 */
+.category-cloud .category-chip:nth-child(6n+3) { --h: 160; } /* 青绿 */
+.category-cloud .category-chip:nth-child(6n+4) { --h: 120; } /* 绿 */
+.category-cloud .category-chip:nth-child(6n+5) { --h: 35; }  /* 橙 */
+.category-cloud .category-chip:nth-child(6n+6) { --h: 340; } /* 粉红 */
 
 .categories-list {
   display: grid;
@@ -339,3 +362,8 @@ side {
   padding: 0.15rem 0.6rem;
   font-size: 0.8rem;
 }
+
+.simple-footer { border-top: 1px solid rgba(0,0,0,0.06); color: var(--text-light); display: flex; justify-content: center; align-items: center; gap: 0.5rem; padding: 1rem; margin-top: 2rem; }
+.simple-footer .dot { opacity: 0.6; }
+.simple-footer a { color: var(--primary-color); text-decoration: none; }
+.simple-footer a:hover { text-decoration: underline; }
